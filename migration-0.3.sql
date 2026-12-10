@@ -1,0 +1,5 @@
+ALTER TABLE nations ADD COLUMN category TEXT DEFAULT 'Unclassified';
+CREATE TABLE IF NOT EXISTS leagues(id INTEGER PRIMARY KEY, name TEXT NOT NULL, country TEXT, logo TEXT, representative TEXT, roblox TEXT, discord TEXT, status TEXT DEFAULT 'PENDING', published INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS executive(id INTEGER PRIMARY KEY, name TEXT NOT NULL, position TEXT, roblox TEXT, discord TEXT, avatar TEXT, profile TEXT, verified TEXT DEFAULT 'No', ordering INTEGER DEFAULT 0, published INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS competitions(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, host TEXT, description TEXT, logo TEXT, published INTEGER DEFAULT 1);
+INSERT OR IGNORE INTO competitions(id,name,host,description) VALUES(1,'IFF World Cup','To be announced','International championship for member nations.'),(2,'IFF Club World Cup','To be announced','International championship for clubs from affiliated leagues.'),(3,'IFF Nations League','To be announced','International league competition for member nations.');

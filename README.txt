@@ -1,0 +1,1 @@
+Release 0.6: back up database, run migration-0.6.sql once, then wrangler deploy. Edition fixtures must use registered team names; stage should start with Group for standings. Legacy fixtures remain unlinked. Live reporting and edition brackets are not implemented.

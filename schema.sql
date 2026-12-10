@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS nations(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,flag TEXT,assoc TEXT,status TEXT DEFAULT 'ACTIVE',c1 TEXT,c2 TEXT,roblox TEXT,discord TEXT,owner_name TEXT,owner_roblox TEXT,owner_profile TEXT,owner_avatar TEXT,category TEXT DEFAULT 'Unclassified',published INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS matches(id INTEGER PRIMARY KEY AUTOINCREMENT,edition_id INTEGER REFERENCES editions(id),comp TEXT,stage TEXT,kid TEXT,home TEXT,away TEXT,date TEXT,time TEXT,venue TEXT,hg INTEGER,ag INTEGER,pens TEXT,published INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE COLLATE NOCASE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL, official_id INTEGER, active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS officials(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, roblox TEXT NOT NULL, discord TEXT, active INTEGER DEFAULT 1);
+CREATE TABLE IF NOT EXISTS applications(id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, name TEXT NOT NULL, roblox TEXT NOT NULL, discord TEXT, details TEXT, status TEXT DEFAULT 'Pending', created TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS appointments(id INTEGER PRIMARY KEY AUTOINCREMENT, match_id INTEGER NOT NULL REFERENCES matches(id) ON DELETE CASCADE, official_id INTEGER NOT NULL REFERENCES officials(id), role TEXT NOT NULL, published INTEGER DEFAULT 0, UNIQUE(match_id,role), UNIQUE(match_id,official_id));
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER REFERENCES users(id), expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS leagues(id INTEGER PRIMARY KEY, name TEXT NOT NULL, country TEXT, logo TEXT, representative TEXT, roblox TEXT, discord TEXT, status TEXT DEFAULT 'PENDING', published INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS executive(id INTEGER PRIMARY KEY, name TEXT NOT NULL, position TEXT, roblox TEXT, discord TEXT, discord_profile TEXT, avatar TEXT, profile TEXT, verified TEXT DEFAULT 'No', ordering INTEGER DEFAULT 0, published INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS competitions(id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL, host TEXT, description TEXT, logo TEXT, published INTEGER DEFAULT 1);
+INSERT OR IGNORE INTO competitions(id,name,host,description) VALUES(1,'IFF World Cup','To be announced','International championship for member nations.'),(2,'IFF Club World Cup','To be announced','International championship for clubs from affiliated leagues.'),(3,'IFF Nations League','To be announced','International league competition for member nations.');
+CREATE TABLE IF NOT EXISTS squad_members(id INTEGER PRIMARY KEY, nation_id INTEGER NOT NULL REFERENCES nations(id) ON DELETE CASCADE, name TEXT NOT NULL, roblox TEXT, profile TEXT, avatar TEXT, position TEXT NOT NULL, number INTEGER, leadership TEXT DEFAULT 'None', status TEXT DEFAULT 'Active', published INTEGER DEFAULT 0);
+CREATE INDEX IF NOT EXISTS squad_nation ON squad_members(nation_id);
+CREATE TABLE IF NOT EXISTS clubs(id INTEGER PRIMARY KEY,name TEXT NOT NULL,league_id INTEGER NOT NULL REFERENCES leagues(id),logo TEXT,roblox TEXT,discord TEXT,published INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS editions(id INTEGER PRIMARY KEY,name TEXT NOT NULL,competition_id INTEGER NOT NULL REFERENCES competitions(id),host TEXT,format TEXT,published INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS entrants(id INTEGER PRIMARY KEY,name TEXT NOT NULL,edition_id INTEGER NOT NULL REFERENCES editions(id),team_id INTEGER NOT NULL,team_type TEXT NOT NULL,group_name TEXT,published INTEGER DEFAULT 0,UNIQUE(edition_id,team_type,team_id));
+
+CREATE INDEX IF NOT EXISTS matches_edition ON matches(edition_id);
