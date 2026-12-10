@@ -1,0 +1,10 @@
+{
+  "name": "roblox-fifa",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "keep_vars": true,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "iff-db", "database_id": "PASTE-YOUR-DATABASE-ID" }
+  ]
+}
